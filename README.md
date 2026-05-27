@@ -6,7 +6,7 @@ The primary goal is to help developers, solution engineers, and demo operators g
 
 Unlike the upstream reference implementation, which is designed for full-feature development and may require building and configuring the pipeline from source, this repo emphasizes speed and repeatability for demos and evaluations. If you need deeper customization, model/pipeline changes, or end-to-end development workflows, use the upstream repository as the [canonical](https://canonical.com/) reference and treat this project as the fastest on-ramp to a working demo.
 
-![architecture](./architect.png)
+![architecture](./resources/architect.png)
 
 ---
 
@@ -30,6 +30,7 @@ This work is based on the official Intel retail reference implementation:
 - Install [Docker Engine](https://docs.docker.com/engine/install/ubuntu/)
 - Perform Linux post-installation steps - [configure Docker as non-root user](https://docs.docker.com/engine/install/linux-postinstall/)
 - Utilizing [Docker Compose](https://docs.docker.com/compose/) to unlocking a streamlined and efficient development and deployment.
+- Ensure [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 
 ### OpenVINO™ Device Support 
 
@@ -46,10 +47,12 @@ Depending on your hardware, configure one or more of the following:
 
 ## Quick Start Guide
 
-### Step 1 — To Disables Access Control for the X Server
+### Step 1 — Git clone the repo. To Disables Access Control for the X Server
 
 This is to allow any X client from any host to connect to and display applications on your screen.
 ```bash
+git clone git@github.com:Advantech-Containers/openvino-retail-self-checkout-ai
+cd openvino-retail-self-checkout-ai
 xhost +
 ```
 You shoule be able to see outputs from the console`access control disabled, clients can connect from any host`
@@ -60,13 +63,20 @@ You shoule be able to see outputs from the console`access control disabled, clie
 docker pull harbor.edgesync.cloud/intel/openvino-retail-self-checkout-ai:2026.4-yolo26n
 ```
 
-### Step 3 — Run
+### Step 3 — Run 
 
 ```bash
 docker compose up
 ```
 
-![demo](./self-checkout_demo.gif)
+![demo](./resources/self-checkout_demo.gif)
+
+To run live demo
+```bash
+INPUT=webcam docker compose up
+```
+
+![demo](./resources/live_demo.gif)
 
 ---
 

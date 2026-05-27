@@ -8,19 +8,20 @@ services:
     tty: true
     restart: "no"
 
-    devices:
-      - /dev/dri:/dev/dri
-      - /dev/accel:/dev/accel
+    privileged: true
 
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ${HOME}/Downloads:/mnt
+      - ./start.sh:/start.sh:ro
 
     environment:
       - DISPLAY=${DISPLAY}
       - NO_AT_BRIDGE=1
+      - DEVICE=${DEVICE:-CPU}
+      - INPUT=${INPUT:-auto}
+      - FALLBACK_VIDEO=${FALLBACK_VIDEO:-automated-small.mp4}
 
     network_mode: host
 
-    command: python3 app.py --device CPU
-
+    entrypoint: ["/bin/bash", "/start.sh"]
