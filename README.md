@@ -68,6 +68,8 @@ docker pull harbor.edgesync.cloud/intel/openvino-retail-self-checkout-ai:2026.4-
 ```bash
 docker compose up
 ```
+Once the application launches, a preview window will appear.<br>
+Use your mouse **to draw a rectangular Region of Interest (ROI)**, then press `Enter` to start the AI inference and view the results.
 
 ![demo](./resources/self-checkout_demo.gif)
 
