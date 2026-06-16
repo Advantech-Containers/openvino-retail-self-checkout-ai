@@ -1,0 +1,8 @@
+# Auto-loaded by docker compose ONLY when this file is present.
+# Keep it next to start.sh to bind-mount the local script over the
+# image's baked-in copy (handy for live editing without rebuilding).
+# Delete this file to run purely from the start.sh baked into the image.
+services:
+  retail-ai:
+    volumes:
+      - ./start.sh:/start.sh:ro

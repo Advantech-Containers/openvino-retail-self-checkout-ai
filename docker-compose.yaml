@@ -2,6 +2,9 @@
 services:
   retail-ai:
     image: harbor.edgesync.cloud/intel/openvino-retail-self-checkout-ai:2026.4-yolo26n
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: advantech_weda_intel-retail-ai
     hostname: advantech
     stdin_open: true
@@ -13,7 +16,6 @@ services:
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ${HOME}/Downloads:/mnt
-      - ./start.sh:/start.sh:ro
 
     environment:
       - DISPLAY=${DISPLAY}
