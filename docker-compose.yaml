@@ -1,7 +1,7 @@
 
 services:
   retail-ai:
-    image: harbor.edgesync.cloud/intel/openvino-retail-self-checkout-ai:2026.4-yolo26n
+    image: edgesync.azurecr.io/intel/openvino-retail-self-checkout-ai:2026.4-yolo26n-all
     build:
       context: .
       dockerfile: Dockerfile
